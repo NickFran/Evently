@@ -1,0 +1,27 @@
+{
+    "configFiles": [
+        "package.json",
+        "tsconfig.json",
+        "vite.config.js",
+        "index.html",
+        "server.js",
+        "preload.js",
+        "jasmine.json",
+        "eslint.config.js",
+        "dist/backend/networking.js",
+        "dist/backend/fileHandle.js"
+    ],
+    "criticalDirs": [
+        "src",
+        "public",
+        "src/backend"
+    ],
+    "ignoredButdependentDirs": [
+        "node_modules",
+        "dist",
+        "dist/backend"
+    ],
+    "ignoredButdependentFiles": [
+        ".env"
+    ]
+}
