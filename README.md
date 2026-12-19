@@ -1,3 +1,15 @@
+# EVENTLY
+
+Evently is a fully-working, fullstack production web app meant to resemble a social meetup app.
+
+It mainly focuses on events, \
+specifically creating events, joining events, and looking up information of current and future events.
+
+By sudying this example, beginners can better understand best practices for full stack applications.
+
+
+
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
