@@ -28,24 +28,22 @@ router.post('/api/v1/auth/register', (req, res) => {
     const { email, username, user_password } = result.data;
 
     // Is the email already registered? (This would typically involve a database check)
-    db.doesEmailAlreadyExist(email).then(emailExists => {
-        if (emailExists) {
-            return res.status(400).json({
-                ok: false,
-                message: "Email is already registered.",
-            });
-        }
-    });
+    const emailExists = await db.doesEmailAlreadyExist(email);
+    if (emailExists) {
+        return res.status(409).json({
+            ok: false,
+            message: "Email is already registered.",
+        });
+    }
 
     // Is the username already taken? (This would typically involve a database check)
-    db.doesUsernameAlreadyExist(username).then(usernameExists => {
-        if (usernameExists) {
-            return res.status(400).json({
-                ok: false,
-                message: "Username is already taken.",
-            });
-        }
-    });
+    const usernameExists = await db.doesUsernameAlreadyExist(username);
+    if (usernameExists) {
+        return res.status(409).json({
+            ok: false,
+            message: "Username is already taken.",
+        });
+    }
 
     // hash the password (This would typically involve our security.js hashing functions)
     const hashedPassword = await security.hashPassword(user_password);
@@ -53,7 +51,7 @@ router.post('/api/v1/auth/register', (req, res) => {
     // Store the new user in the database (This would typically involve our DB.js)
 
 
-    res.status(200).json({ ok: true, message: "Credentials are valid." });
+    res.status(201).json({ ok: true, message: "Credentials are valid." });
 });
 
 router.post('api/v1/auth/login', (req, res) => {

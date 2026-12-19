@@ -33,7 +33,7 @@ So the endpoint to get that data should probably be named such as well.
 
 Here's an example of what it could look like,
 ```js
-router.get('/users/:username', (req, res) => {
+router.get('api/v1/users/:username', (req, res) => {
 
 });
 ```
@@ -88,7 +88,7 @@ There we go.
 
 So in the end,
 ```js
-router.get('/users/:username', (req, res) => {
+router.get('api/v1/users/:username', (req, res) => {
 
 });
 ```
@@ -136,7 +136,7 @@ This is not appropriate and gives attackers too much insight into internal state
 
 Critics: "Well, theres no way to break in, so it doesnt matter..."
 No? you dont think it matters?
-Well, you better hope attackers never succsessfully achieve SQLi, IDOR or other web-based attacks on your website,
+Well, you better hope attackers never succsessfully achieve attacks on your website,
 Because if they attempt to and it works, and they get past security layers and begin using what they know to tunnel deeper, guess what information they are going to use...
 
 *If users have multiple isntances of PII within their DB records, and a request for a specific user is needed, structure all queries to look for matches using a single instance of their PII, Do Not Mix.*
