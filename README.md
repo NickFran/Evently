@@ -1,5 +1,10 @@
 # EVENTLY
 
+
+<p align="center">
+  <img width="500" height="500" alt="Screenshot 2026-05-30 003249" src="https://github.com/NickFran/Evently/blob/main/public/icon_tr.png" />
+</p>
+
 Evently is a fully-working, fullstack production web app meant to resemble a social meetup app.
 
 It mainly focuses on events, \
